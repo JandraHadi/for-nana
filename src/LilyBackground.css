@@ -1,0 +1,111 @@
+.lily-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255, 245, 250, 0.9), transparent 55%),
+    linear-gradient(160deg, #ffdcea 0%, #ffc2da 50%, #ff9fc4 100%);
+}
+
+.lily-corner {
+  position: absolute;
+  width: clamp(190px, 33vw, 500px);
+}
+.lily-corner--bl {
+  left: -12px;
+  bottom: -12px;
+}
+.lily-corner--br {
+  right: -12px;
+  bottom: -12px;
+  transform: scaleX(-1);
+}
+.lily-corner--tr {
+  right: -12px;
+  top: -12px;
+  width: clamp(130px, 21vw, 320px);
+  transform: rotate(180deg);
+}
+
+.lily-single {
+  position: absolute;
+  opacity: 0.4;
+}
+.lily-single--a {
+  width: clamp(50px, 8vw, 120px);
+  top: 9%;
+  left: 27%;
+  transform: rotate(20deg);
+}
+.lily-single--b {
+  width: clamp(40px, 6vw, 90px);
+  top: 36%;
+  left: 7%;
+  transform: rotate(-25deg);
+}
+
+@media (max-width: 767px), (max-height: 500px) {
+  .lily-single {
+    display: none;
+  }
+}
+
+.lily-petal {
+  position: absolute;
+  top: -40px;
+  border-radius: 100% 0 100% 0;
+  background: linear-gradient(135deg, #fff0f6, #f27aa9);
+  opacity: 0.75;
+  animation: petal-fall linear infinite;
+}
+
+@keyframes petal-fall {
+  from {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(50px, 55vh, 0) rotate(200deg);
+  }
+  to {
+    transform: translate3d(-10px, 112vh, 0) rotate(400deg);
+  }
+}
+
+.lily-loader {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: #b82a64;
+  font-size: 1.25rem;
+  background: linear-gradient(160deg, #ffdcea, #ffb3d0);
+}
+.lily-loader img {
+  width: 130px;
+  animation: lily-bloom 1.2s ease-out both;
+}
+
+@keyframes lily-bloom {
+  from {
+    transform: scale(0.2) rotate(-90deg);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lily-petal {
+    display: none;
+  }
+  .lily-loader img {
+    animation: none;
+  }
+}

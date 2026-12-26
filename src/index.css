@@ -18,7 +18,7 @@
   -moz-osx-font-smoothing: grayscale;
 }
 body {
-  /* background: url("./assets/bg1.webp"); */
+  background-color: #ffc2da;
   background-position: center;
   background-size: cover;
   background-attachment: fixed;
@@ -41,5 +41,72 @@ body {
   100% {
     transform: translateY(0);
     opacity: 1;
+  }
+}
+
+.yes-button {
+  font-size: var(--yes-size);
+}
+
+/* Phones: everything is stacked, so nothing sits on top of the text */
+@media (max-width: 767px), (max-height: 500px) {
+  .page {
+    /* Leaves the bottom free for the sound button and "Made with" label */
+    height: calc(100vh - 96px);
+    height: calc(100dvh - 96px);
+    margin-top: 0;
+    padding: 12px 16px;
+    overflow-y: auto;
+    justify-content: flex-start;
+  }
+  .page > :first-child {
+    margin-top: auto;
+  }
+  .page > :nth-last-child(3) {
+    margin-bottom: auto;
+  }
+  .love-logo {
+    position: static;
+    width: min(96px, 14vh);
+    margin-bottom: 12px;
+  }
+  .main-gif {
+    height: min(230px, 27vh);
+  }
+  .yes-button {
+    font-size: min(var(--yes-size), 16vw, 16vh);
+  }
+  div:where(.swal2-container) .swal2-popup {
+    padding: 1em 0.5em !important;
+  }
+  div:where(.swal2-container) .swal2-title {
+    font-size: 1.3rem;
+  }
+}
+
+/* Phone held sideways: very little height, so use a compact layout */
+@media (max-height: 500px) {
+  .page {
+    height: calc(100vh - 48px);
+    height: calc(100dvh - 48px);
+  }
+  .love-logo {
+    display: none;
+  }
+  .main-gif {
+    height: 32vh;
+  }
+  .page h1,
+  .page .text-4xl {
+    font-size: 1.9rem;
+    line-height: 1.2;
+    margin-block: 6px;
+  }
+}
+
+/* While a popup is open on a phone, its sticker takes the place of the bottom label */
+@media (max-width: 767px), (max-height: 500px) {
+  body.swal2-shown .page > a {
+    visibility: hidden;
   }
 }

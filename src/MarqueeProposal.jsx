@@ -1,23 +1,10 @@
 import React, { useState, useEffect } from "react";
+import content from "./content.js";
 
 const MarqueeProposal = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  const sentences = [
-    "You light up my world like no one else.",
-    "Every moment with you feels like magic.",
-    "My world begins and ends with you in it.",
-    "You're the reason my heart beats faster.",
-    "Life feels complete when you're around.",
-    "I can't imagine my future without you.",
-    "You're my sunshine on the darkest days.",
-    "With you, every day is a blessing.",
-    "You’re the missing piece that completes my heart.",
-    "You make even ordinary moments feel extraordinary.",
-    "You make my world brighter and happier.",
-    "You're the dream I never want to wake up from.",
-    "Will you be the love of my life forever?",
-  ];
+  const sentences = content.movingSentences;
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -29,9 +16,10 @@ const MarqueeProposal = () => {
   return (
     <div
       style={{
-        width: "50%",
+        width: "min(90%, max(50%, 340px))",
         height: "75px",
-        margin: "50px auto",
+        flexShrink: 0,
+        margin: "clamp(16px, 5vh, 50px) auto",
         borderRadius: "25px",
         overflow: "hidden",
         position: "relative",
@@ -53,7 +41,7 @@ const MarqueeProposal = () => {
       >
         <span
           style={{
-            fontSize: "2rem",
+            fontSize: "clamp(1.3rem, 5vw, 2rem)",
             fontFamily: "Charm, serif", 
             // fontFamily: "Beau Rivage, serif", 
             fontStyle: "normal",
